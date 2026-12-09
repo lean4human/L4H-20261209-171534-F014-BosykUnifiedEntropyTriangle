@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The indices $q,s$ are real with $q>0$, $q\\ne 1$ and $s\\ne 0$.",
+      "id": "entropy-indices",
+      "lean_fragment": "  ∀ q s : ℝ, 0 < q → q ≠ 1 → s ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local Hilbert spaces $H_A,H_B$ are finite-dimensional over $\\mathbb{C}$, with arbitrary local dimensions. The bipartite state $\\rho$ on $H_A\\otimes H_B$ is positive semidefinite with $\\operatorname{Tr}\\rho=1$.",
+      "id": "finite-dimensional-density-operator",
+      "lean_fragment": "    ∀ (α β : Type) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n      (ρ : Matrix (α × β) (α × β) ℂ),\n      ρ.PosSemidef → ρ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density operator $\\sigma$, define the unified entropy by spectral powers,\n$$S_{(q,s)}(\\sigma)=\\frac{(\\operatorname{Tr}\\sigma^q)^s-1}{(1-q)s}.$$",
+      "id": "spectral-unified-entropy",
+      "lean_fragment": "noncomputable def UnifiedEntropyTriangle.genPurity {α : Type} [Fintype α] [DecidableEq α]\n    (q : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (cfc (fun t : ℝ => t ^ q) σ).trace.re\n\n/-- Unified entropy for the nonlimiting indices. -/\nnoncomputable def UnifiedEntropyTriangle.unifiedEntropy {α : Type} [Fintype α] [DecidableEq α]\n    (q s : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (UnifiedEntropyTriangle.genPurity q σ ^ s - 1) / ((1 - q) * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Pi^A$, $\\Pi^B$ and $\\Pi^{AB}$ denote the channels for local projective measurements on $A$, on $B$ and on both factors, respectively. Each measured factor uses a complete rank-one orthogonal projector family. The channel sums $P\\rho P$ over all outcomes $P$. Use the identity on an unmeasured factor and tensor products of the local projectors for $\\Pi^{AB}$.",
+      "id": "unread-local-projective-channels",
+      "lean_fragment": "noncomputable def UnifiedEntropyTriangle.rankOneProjector {n : Type} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)\n\n/-- Sum over all outcomes of a projective measurement. -/\nnoncomputable def UnifiedEntropyTriangle.unreadState {n κ : Type}\n    [Fintype n] [Fintype κ] (P : κ → Matrix n n ℂ) (ρ : Matrix n n ℂ) : Matrix n n ℂ :=\n  ∑ k, P k * ρ * P k\n\nnoncomputable def UnifiedEntropyTriangle.measureA\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :=\n  UnifiedEntropyTriangle.unreadState\n    (fun i => UnifiedEntropyTriangle.rankOneProjector (fun a => u a i) ⊗ₖ (1 : Matrix β β ℂ)) ρ\n\nnoncomputable def UnifiedEntropyTriangle.measureB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (v : Matrix.unitaryGroup β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :=\n  UnifiedEntropyTriangle.unreadState\n    (fun j => (1 : Matrix α α ℂ) ⊗ₖ UnifiedEntropyTriangle.rankOneProjector (fun b => v b j)) ρ\n\nnoncomputable def UnifiedEntropyTriangle.measureAB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (v : Matrix.unitaryGroup β ℂ)\n    (ρ : Matrix (α × β) (α × β) ℂ) :=\n  ∑ i, UnifiedEntropyTriangle.unreadState (fun j =>\n    UnifiedEntropyTriangle.rankOneProjector (fun a => u a i) ⊗ₖ\n    UnifiedEntropyTriangle.rankOneProjector (fun b => v b j)) ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D^K_{(q,s)}(\\rho)=\\min_{\\Pi^K}\\frac{S_{(q,s)}(\\Pi^K(\\rho))-S_{(q,s)}(\\rho)}{(\\operatorname{Tr}\\rho^q)^s},$$",
+      "id": "normalized-disturbance",
+      "lean_fragment": "noncomputable def UnifiedEntropyTriangle.disturbance {α : Type} [Fintype α] [DecidableEq α]\n    (q s : ℝ) (σ ρ : Matrix α α ℂ) : ℝ :=\n  (UnifiedEntropyTriangle.unifiedEntropy q s σ - UnifiedEntropyTriangle.unifiedEntropy q s ρ) /\n    UnifiedEntropyTriangle.genPurity q ρ ^ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $K\\in\\{A,B,AB\\}$, define the measurement-independent correlation by\n$$D^K_{(q,s)}(\\rho)=\\min_{\\Pi^K}\\frac{S_{(q,s)}(\\Pi^K(\\rho))-S_{(q,s)}(\\rho)}{(\\operatorname{Tr}\\rho^q)^s},$$\nwhere the minimum ranges over all choices of local projectors of the indicated type.",
+      "id": "three-optimized-correlations",
+      "lean_fragment": "noncomputable def UnifiedEntropyTriangle.correlationA\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun u : Matrix.unitaryGroup α ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureA u ρ) ρ)\n\nnoncomputable def UnifiedEntropyTriangle.correlationB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun v : Matrix.unitaryGroup β ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureB v ρ) ρ)\n\nnoncomputable def UnifiedEntropyTriangle.correlationAB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun uv : Matrix.unitaryGroup α ℂ × Matrix.unitaryGroup β ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureAB uv.1 uv.2 ρ) ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$D^{AB}_{(q,s)}(\\rho)\\le D^A_{(q,s)}(\\rho)+D^B_{(q,s)}(\\rho)$$\nhold for every real $q>0$ with $q\\ne 1$, every real $s\\ne 0$ and every density operator $\\rho$ on a product of two finite-dimensional complex Hilbert spaces?",
+      "id": "triangle-comparison",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q s : ℝ, 0 < q → q ≠ 1 → s ≠ 0 →\n    ∀ (α β : Type) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n      (ρ : Matrix (α × β) (α × β) ℂ),\n      ρ.PosSemidef → ρ.trace = 1 →\n      UnifiedEntropyTriangle.correlationAB q s ρ ≤\n        UnifiedEntropyTriangle.correlationA q s ρ + UnifiedEntropyTriangle.correlationB q s ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44c43cb94c90916efe84cfb1237de2ec4838a6df",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the entropy indices, states, channels, normalization and three optimization domains explicit. Its proposition is the universal inequality over finite bipartite systems.",
+      "credit": "G. M. Bosyk, G. Bellomo, S. Zozor, M. Portesi and P. W. Lamberti posed the question in §IV. Their §II.D gives the von Neumann and second-order Tsallis cases and cites reference [26] for an alternative proof of the latter. The fixed TrureTuring declaration provides a later two-qubit refutation of the registered universal statement.",
+      "motivation": "The minimized entropy disturbance quantifies the effect of unread local measurements. The comparison asks whether two independently optimized unilocal disturbances control the optimized joint disturbance across the nonlimiting unified-entropy family.",
+      "statement": "For a density operator $\\sigma$, define the unified entropy by spectral powers,\n$$S_{(q,s)}(\\sigma)=\\frac{(\\operatorname{Tr}\\sigma^q)^s-1}{(1-q)s}.$$\nLet $\\Pi^A$, $\\Pi^B$ and $\\Pi^{AB}$ denote the channels for local projective measurements on $A$, on $B$ and on both factors, respectively. Each measured factor uses a complete rank-one orthogonal projector family. The channel sums $P\\rho P$ over all outcomes $P$. Use the identity on an unmeasured factor and tensor products of the local projectors for $\\Pi^{AB}$.\n\nFor $K\\in\\{A,B,AB\\}$, define the measurement-independent correlation by\n$$D^K_{(q,s)}(\\rho)=\\min_{\\Pi^K}\\frac{S_{(q,s)}(\\Pi^K(\\rho))-S_{(q,s)}(\\rho)}{(\\operatorname{Tr}\\rho^q)^s},$$\nwhere the minimum ranges over all choices of local projectors of the indicated type.\n\nDoes\n$$D^{AB}_{(q,s)}(\\rho)\\le D^A_{(q,s)}(\\rho)+D^B_{(q,s)}(\\rho)$$\nhold for every real $q>0$ with $q\\ne 1$, every real $s\\ne 0$ and every density operator $\\rho$ on a product of two finite-dimensional complex Hilbert spaces?",
+      "title": "Triangle inequality for unified-entropy quantum correlations"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出非极限统一熵指标、有限维二体密度算子、完备局域秩一投影、原态广义纯度归一化以及三项优化的定义域。",
+      "credit": "Bosyk、Bellomo、Zozor、Portesi 与 Lamberti 在第 IV 节提出问题，第 II.D 节给出冯诺依曼熵与二阶 Tsallis 熵下的成立结果，并援引文献 [26] 的二阶 Tsallis 情形另一证明。固定的 TrureTuring 声明用两量子比特状态否证了登记的全称命题。",
+      "motivation": "不读出测量结果时，熵扰动的最小值量化局域投影测量造成的影响。原题问分别优化的两个单侧扰动能否控制双侧最小扰动。",
+      "statement": "对密度算子 $\\sigma$，用谱幂定义统一熵\n$$S_{(q,s)}(\\sigma)=\\frac{(\\operatorname{Tr}\\sigma^q)^s-1}{(1-q)s}.$$\n记 $\\Pi^A$、$\\Pi^B$、$\\Pi^{AB}$ 为分别测量 $A$、$B$ 和两侧的局域投影测量信道。每个被测子系统采用一组完备的秩一正交投影。测量后对所有结果对应的 $P\\rho P$ 求和。单侧测量在另一侧取恒等算子，双侧测量取两组局部投影的张量积。\n\n对 $K\\in\\{A,B,AB\\}$，定义与具体测量选择无关的关联量\n$$D^K_{(q,s)}(\\rho)=\\min_{\\Pi^K}\\frac{S_{(q,s)}(\\Pi^K(\\rho))-S_{(q,s)}(\\rho)}{(\\operatorname{Tr}\\rho^q)^s},$$\n其中最小值遍历相应类型的全部局域投影选择。\n\n对所有满足 $q>0$、$q\\ne 1$ 的实数 $q$，所有非零实数 $s$，以及任意两个有限维复希尔伯特空间的张量积上的所有密度算子 $\\rho$，下式是否总成立？\n$$D^{AB}_{(q,s)}(\\rho)\\le D^A_{(q,s)}(\\rho)+D^B_{(q,s)}(\\rho).$$",
+      "title": "统一熵量子关联的三角不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171534-F014-BosykUnifiedEntropyTriangle",
+  "review_scope": {
+    "boundary_cases": "Zero eigenvalues are admitted at q > 0 and trace one makes the power trace positive. The zero-dimensional product fails the trace hypothesis. The q = 1 and s = 0 limiting expressions are outside the registered range.",
+    "correspondence": {
+      "conclusion": "On the same state and indices, the joint minimized correlation is bounded above by the sum of the two separately minimized unilocal correlations.",
+      "correspondence": "Finite local orthonormal coordinates give complex matrices. Unitary columns cover the complete local rank-one projector families, and compactness with continuity identifies the attained minima with the three Lean real infima.",
+      "definitions": "Section II.A Eqs. (1) and (12) give spectral unified entropy and normalized disturbance. Section II.B Eqs. (15)–(19) give the three local channels, the quotient and the minima.",
+      "hypotheses": "The indices are real with q > 0, q ≠ 1 and s ≠ 0. The input is a trace-one positive semidefinite operator on the tensor product of two finite-dimensional complex spaces.",
+      "reviewer": "site-review-lAwBoFzyRTWvPof71_sheic9d9C6Y2g8DFyOCuut_BA",
+      "scope": "The target fixes the universal assertion for the parameter family of Eq. (1). Eq. (3) and Eq. (4) give separate limiting formulas. The source’s weighted local contractivity is a sufficient condition and a separate question.",
+      "source_statement": "Bosyk et al., arXiv:1604.00329v1 §IV, p. 9, asks whether the triangle-like inequality holds for other entropic measures. The displayed comparison is §II.D, p. 7, Eq. (38)."
+    },
+    "dependencies": "The frozen target imports Mathlib for complex matrices, continuous functional calculus, unitary groups, tensor products and real infima. The fixed upstream theorem supplies a separate disproof reference.",
+    "domains": "The state domain ranges over finite complex bipartite coordinate spaces and all positive semidefinite matrices of trace one. Local measurement domains are the two full unitary groups and their product.",
+    "nonvacuity": "Unitary domains contain identity bases, and density domains include pure product states. The fixed refutation instantiates q = 2 and s = −1 on two nonzero finite factors with valid positive semidefinite trace-one input.",
+    "preparer": "site-publication-44c43cb94c90916efe84cfb1237de2ec4838a6df",
+    "reviewer": "site-review-lAwBoFzyRTWvPof71_sheic9d9C6Y2g8DFyOCuut_BA",
+    "source_sha256": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496",
+    "target_digest": "3c68bdc71116ce6b4efd71f2ced82f602e80fa9245bfecbc26c922cfdb1e18ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "G. M. Bosyk",
+      "G. Bellomo",
+      "S. Zozor",
+      "M. Portesi",
+      "P. W. Lamberti"
+    ],
+    "locator": "§IV, Concluding Remarks, p. 9, paragraph ending “but it remains open if the triangle-like inequality is fulfilled for other entropic measures.” The inequality is Eq. (38) in §II.D, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Bosyk, Bellomo, Zozor, Portesi and Lamberti raised the question in §IV and established Eq. (38) for von Neumann entropy and for Tsallis entropy at q = 2 in §II.D, with earlier work credited for the latter. The cited TrureTuring declaration refutes the universal assertion for the nonlimiting unified-entropy family by a two-qubit counterexample at (q, s) = (2, −1).",
+    "revision": "44c43cb94c90916efe84cfb1237de2ec4838a6df",
+    "sha256": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496"
+  },
+  "source_digest": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496",
+  "sources": {
+    "README.md": {
+      "sha256": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Kronecker ComplexOrder MatrixOrder\nopen Matrix\n\n/-- The trace of the real spectral power of a Hermitian matrix. -/\nnoncomputable def UnifiedEntropyTriangle.genPurity {α : Type} [Fintype α] [DecidableEq α]\n    (q : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (cfc (fun t : ℝ => t ^ q) σ).trace.re\n\n/-- Unified entropy for the nonlimiting indices. -/\nnoncomputable def UnifiedEntropyTriangle.unifiedEntropy {α : Type} [Fintype α] [DecidableEq α]\n    (q s : ℝ) (σ : Matrix α α ℂ) : ℝ :=\n  (UnifiedEntropyTriangle.genPurity q σ ^ s - 1) / ((1 - q) * s)\n\nnoncomputable def UnifiedEntropyTriangle.rankOneProjector {n : Type} [Fintype n]\n    (v : n → ℂ) : Matrix n n ℂ :=\n  vecMulVec v (star v)\n\n/-- Sum over all outcomes of a projective measurement. -/\nnoncomputable def UnifiedEntropyTriangle.unreadState {n κ : Type}\n    [Fintype n] [Fintype κ] (P : κ → Matrix n n ℂ) (ρ : Matrix n n ℂ) : Matrix n n ℂ :=\n  ∑ k, P k * ρ * P k\n\nnoncomputable def UnifiedEntropyTriangle.measureA\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :=\n  UnifiedEntropyTriangle.unreadState\n    (fun i => UnifiedEntropyTriangle.rankOneProjector (fun a => u a i) ⊗ₖ (1 : Matrix β β ℂ)) ρ\n\nnoncomputable def UnifiedEntropyTriangle.measureB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (v : Matrix.unitaryGroup β ℂ) (ρ : Matrix (α × β) (α × β) ℂ) :=\n  UnifiedEntropyTriangle.unreadState\n    (fun j => (1 : Matrix α α ℂ) ⊗ₖ UnifiedEntropyTriangle.rankOneProjector (fun b => v b j)) ρ\n\nnoncomputable def UnifiedEntropyTriangle.measureAB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (u : Matrix.unitaryGroup α ℂ) (v : Matrix.unitaryGroup β ℂ)\n    (ρ : Matrix (α × β) (α × β) ℂ) :=\n  ∑ i, UnifiedEntropyTriangle.unreadState (fun j =>\n    UnifiedEntropyTriangle.rankOneProjector (fun a => u a i) ⊗ₖ\n    UnifiedEntropyTriangle.rankOneProjector (fun b => v b j)) ρ\n\n/-- The entropy change divided by the generalized purity factor of the original state. -/\nnoncomputable def UnifiedEntropyTriangle.disturbance {α : Type} [Fintype α] [DecidableEq α]\n    (q s : ℝ) (σ ρ : Matrix α α ℂ) : ℝ :=\n  (UnifiedEntropyTriangle.unifiedEntropy q s σ - UnifiedEntropyTriangle.unifiedEntropy q s ρ) /\n    UnifiedEntropyTriangle.genPurity q ρ ^ s\n\nnoncomputable def UnifiedEntropyTriangle.correlationA\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun u : Matrix.unitaryGroup α ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureA u ρ) ρ)\n\nnoncomputable def UnifiedEntropyTriangle.correlationB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun v : Matrix.unitaryGroup β ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureB v ρ) ρ)\n\nnoncomputable def UnifiedEntropyTriangle.correlationAB\n    {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n    (q s : ℝ) (ρ : Matrix (α × β) (α × β) ℂ) : ℝ :=\n  sInf (Set.range fun uv : Matrix.unitaryGroup α ℂ × Matrix.unitaryGroup β ℂ =>\n    UnifiedEntropyTriangle.disturbance q s (UnifiedEntropyTriangle.measureAB uv.1 uv.2 ρ) ρ)\n\n/-- Bosyk et al., arXiv:1604.00329v1, Eq. (38) for every admissible nonlimiting index and state. -/\ndef wishpool_target_prop : Prop :=\n  ∀ q s : ℝ, 0 < q → q ≠ 1 → s ≠ 0 →\n    ∀ (α β : Type) [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]\n      (ρ : Matrix (α × β) (α × β) ℂ),\n      ρ.PosSemidef → ρ.trace = 1 →\n      UnifiedEntropyTriangle.correlationAB q s ρ ≤\n        UnifiedEntropyTriangle.correlationA q s ρ + UnifiedEntropyTriangle.correlationB q s ρ\n",
+    "state": "preparing",
+    "target_digest": "3c68bdc71116ce6b4efd71f2ced82f602e80fa9245bfecbc26c922cfdb1e18ab"
+  },
+  "target_id": "proposition"
+}

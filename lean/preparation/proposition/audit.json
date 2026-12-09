@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The q = 1 von Neumann and s = 0 Rényi limits belong to separate source formulas. The target permits s < 0.",
+      "clause": "entropy-indices",
+      "conclusion": "For each admissible pair the comparison is required throughout the subsequent finite bipartite state domain.",
+      "definitions": "The indices are scalar arguments of the unified entropy and are passed unchanged into all three correlations.",
+      "dependencies": "The product (1 − q)s is nonzero on the indexed domain, so the quotient implementing Eq. (1) is meaningful.",
+      "hypotheses": "The conditions 0 < q, q ≠ 1 and s ≠ 0 reproduce the parameter domain following Eq. (1) in §II.A.",
+      "nonvacuity": "Both (q,s) = (2,1) and (2,−1) satisfy the three premises and can be paired with a trace-one state.",
+      "quantifiers": "The first two binders range independently over every real pair q and s satisfying the three implications.",
+      "scope_and_credit": "The indices follow Bosyk et al. Eq. (1). The registration covers its nonlimiting family in the authors’ broader §IV question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional factor is included. An empty factor has zero joint trace, so the trace-one premise excludes that case.",
+      "clause": "finite-dimensional-density-operator",
+      "conclusion": "Every density matrix in arbitrary finite local dimensions lies in the required comparison domain.",
+      "definitions": "In orthonormal local coordinates a complex tensor-product operator is a complex matrix indexed by α × β in each coordinate.",
+      "dependencies": "Fintype and decidable equality supply a finite matrix presentation with identities and sums. Both instances exist for each finite coordinate set.",
+      "hypotheses": "The two state premises are matrix positive semidefiniteness and complex trace equal to one, as in the paper’s definition of a density operator.",
+      "nonvacuity": "The rank-one density on the tensor product of two one-dimensional spaces is an admissible input, and two-qubit states are also included.",
+      "quantifiers": "For each admissible parameter pair, the proposition ranges over both finite coordinate types and every matrix on their product.",
+      "scope_and_credit": "The trace-one positive semidefinite condition comes from §II.A and the finite tensor-product setting comes from §II.B of Bosyk et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues in a singular density operator admit a positive spectral power. Trace one makes at least one eigenvalue positive.",
+      "clause": "spectral-unified-entropy",
+      "conclusion": "The Lean entropy subtracts one after the outer power and divides by (1 − q)s, exactly as in Eq. (1).",
+      "definitions": "The continuous functional calculus applies the real power to eigenvalues, the real trace gives Tr(σ^q), and the formula raises this trace to s.",
+      "dependencies": "Positivity and Hermiticity give the intended finite spectral calculus. The two index exclusions keep the entropy denominator nonzero.",
+      "hypotheses": "Each input is a positive semidefinite trace-one operator. The assumptions q > 0, q ≠ 1 and s ≠ 0 are used throughout.",
+      "nonvacuity": "A pure density operator has spectral-power trace one for q > 0 and therefore entropy zero under the displayed formula.",
+      "quantifiers": "Both the premeasurement state and every measured state are eligible inputs to the same spectral entropy formula.",
+      "scope_and_credit": "This is the unified entropy in Bosyk et al. §II.A Eq. (1). Their Eqs. (3) and (4) treat the separately defined limiting formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outcomes with zero probability contribute zero without division. In a one-dimensional measured factor its only projector is the identity.",
+      "clause": "unread-local-projective-channels",
+      "conclusion": "The finite sums apply the same projector on both sides of ρ and retain the unread postmeasurement state, matching Eqs. (15)–(17).",
+      "definitions": "Columns of each unitary give a complete orthonormal basis. Their outer products give local rank-one projectors, tensored with identity or with the other projectors.",
+      "dependencies": "Rank-one projectors arise from an orthonormal basis and conversely each complete family admits unit column representatives. The matrix Kronecker product implements the tensor operation.",
+      "hypotheses": "The projector families are orthogonal and sum to the identity on the measured factors. The bipartite input is a density matrix.",
+      "nonvacuity": "The identity unitary gives the coordinate-basis measurement on each factor, including an admissible pair for the joint channel.",
+      "quantifiers": "The first and second local orthonormal bases vary independently, and each channel sums over every outcome of the corresponding projectors.",
+      "scope_and_credit": "The three unread rank-one local measurement channels are those introduced in Bosyk et al. §II.B. The AB channel uses products of local bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive denominator remains finite and nonzero for negative s. A channel that leaves ρ fixed gives exactly zero disturbance.",
+      "clause": "normalized-disturbance",
+      "conclusion": "Substituting the measured output for σ in Lean gives the quotient inside the minimum, as in Eqs. (12) and (18).",
+      "definitions": "The numerator is the entropy of the measured state minus the entropy of the original state. The denominator uses the original state’s spectral-power trace raised to s.",
+      "dependencies": "The formula depends on both evaluations of unified entropy and on the positive generalized purity of the unchanged input to the normalization.",
+      "hypotheses": "The measured state is again positive semidefinite of trace one, and the original density has strictly positive spectral-power trace for q > 0.",
+      "nonvacuity": "The maximally mixed density in any nonempty bipartite dimension is unchanged by the complete projections and gives an attained zero disturbance.",
+      "quantifiers": "At each q and s, every admissible measurement contributes the disturbance of its output state relative to the same input state.",
+      "scope_and_credit": "The normalization belongs to Bosyk et al. Eqs. (12) and (18), which identify the quotient as the cost of a chosen measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degenerate spectra and repeated optimum values are allowed. Continuity of the spectral-power trace also holds at zero eigenvalues for q > 0.",
+      "clause": "three-optimized-correlations",
+      "conclusion": "The real infima equal the attained minima in Eq. (19). Separate optimization of A and B gives the two independent terms in Eq. (38).",
+      "definitions": "Each correlation is the real infimum of the range of the corresponding disturbance function over the full measurement domain.",
+      "dependencies": "The channels depend continuously on unitary matrix entries. The entropy is continuous on density matrices because the spectral-power trace is continuous and positive there.",
+      "hypotheses": "The finite-dimensional unitary groups in their matrix topologies are nonempty compact spaces, and the disturbance is continuous on each space for the fixed admissible indices and state.",
+      "nonvacuity": "The identity bases lie in all three domains. Continuous images of these nonempty compact domains have real least elements.",
+      "quantifiers": "The A and B costs each range over their own local unitary group. The AB cost ranges over every pair in the product group.",
+      "scope_and_credit": "Bosyk et al. Eq. (19) defines the optimization. The compactness argument identifies the frozen infimum notation with its minimum, and the cited Lean result establishes attainment on its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by ≤. The normalized second-order Tsallis case belongs to this quantifier and the von Neumann and Rényi limits have separate definitions.",
+      "clause": "triangle-comparison",
+      "conclusion": "The jointly optimized AB term is at most the sum of the separately optimized A and B terms. This is Eq. (38) with its sides exchanged and its relation reversed.",
+      "definitions": "The three operands are the correlations from Eq. (19) evaluated on the same input state at the same pair of indices.",
+      "dependencies": "The comparison uses the three correlation definitions and the density and index premises. Relations (39)–(40) are studied in the paper as a sufficient condition for this comparison.",
+      "hypotheses": "The proof obligation assumes the index restrictions and the density conditions. Earlier source results for selected entropy or state families explain the context.",
+      "nonvacuity": "The cited two-qubit witness satisfies every antecedent at (2,−1), where the jointly optimized value 1/10 exceeds the sum 2/21.",
+      "quantifiers": "The final comparison is universally quantified over all admitted pairs of indices, coordinate types, and input density matrices.",
+      "scope_and_credit": "Bosyk and coauthors posed the question in §IV and gave special cases in §II.D. The TrureTuring result supplies a later refutation of the stated universal quantifier.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a482525250204d060a27ba2c249233cf0c0af8568f106df608b3e500b4f98ad",
+  "repository": "lean4human/L4H-20261209-171534-F014-BosykUnifiedEntropyTriangle",
+  "reviewer_operation": "site-review-lAwBoFzyRTWvPof71_sheic9d9C6Y2g8DFyOCuut_BA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the finite bipartite density domain, all nonlimiting real index conditions, the spectral entropy, each complete unread local projection, the original-state normalization, all three optimization ranges and the universal comparison. These are accounted for in the clauses and match arXiv:1604.00329v1 §II.A Eqs. (1) and (12), §II.B Eqs. (15)–(19), §II.D Eq. (38) and the question in §IV. The clauses keep Eq. (38) as the positive proposition. The later TrureTuring declaration proves its negation.",
+  "source_digest": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496",
+  "target_id": "proposition"
+}
