@@ -24,6 +24,30 @@
           "value": "这条不等式检验统一熵度量下的双侧最小扰动能否由两个分别优化的单侧最小扰动之和控制。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero eigenvalues are admitted at q > 0 and trace one makes the power trace positive. The zero-dimensional product fails the trace hypothesis. The q = 1 and s = 0 limiting expressions are outside the registered range.",
+        "correspondence": {
+          "conclusion": "On the same state and indices, the joint minimized correlation is bounded above by the sum of the two separately minimized unilocal correlations.",
+          "correspondence": "Finite local orthonormal coordinates give complex matrices. Unitary columns cover the complete local rank-one projector families, and compactness with continuity identifies the attained minima with the three Lean real infima.",
+          "definitions": "Section II.A Eqs. (1) and (12) give spectral unified entropy and normalized disturbance. Section II.B Eqs. (15)–(19) give the three local channels, the quotient and the minima.",
+          "hypotheses": "The indices are real with q > 0, q ≠ 1 and s ≠ 0. The input is a trace-one positive semidefinite operator on the tensor product of two finite-dimensional complex spaces.",
+          "reviewer": "site-review-lAwBoFzyRTWvPof71_sheic9d9C6Y2g8DFyOCuut_BA",
+          "scope": "The target fixes the universal assertion for the parameter family of Eq. (1). Eq. (3) and Eq. (4) give separate limiting formulas. The source’s weighted local contractivity is a sufficient condition and a separate question.",
+          "source_statement": "Bosyk et al., arXiv:1604.00329v1 §IV, p. 9, asks whether the triangle-like inequality holds for other entropic measures. The displayed comparison is §II.D, p. 7, Eq. (38)."
+        },
+        "dependencies": "The frozen target imports Mathlib for complex matrices, continuous functional calculus, unitary groups, tensor products and real infima. The fixed upstream theorem supplies a separate disproof reference.",
+        "domains": "The state domain ranges over finite complex bipartite coordinate spaces and all positive semidefinite matrices of trace one. Local measurement domains are the two full unitary groups and their product.",
+        "evidence": {
+          "audit_sha256": "073dbbb97d0bbec0cd72337194d2c61bf2ad98981ce13da64a4577509a2602a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a482525250204d060a27ba2c249233cf0c0af8568f106df608b3e500b4f98ad"
+        },
+        "nonvacuity": "Unitary domains contain identity bases, and density domains include pure product states. The fixed refutation instantiates q = 2 and s = −1 on two nonzero finite factors with valid positive semidefinite trace-one input.",
+        "preparer": "site-publication-44c43cb94c90916efe84cfb1237de2ec4838a6df",
+        "reviewer": "site-review-lAwBoFzyRTWvPof71_sheic9d9C6Y2g8DFyOCuut_BA",
+        "source_sha256": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496",
+        "target_digest": "3c68bdc71116ce6b4efd71f2ced82f602e80fa9245bfecbc26c922cfdb1e18ab"
+      },
       "source": {
         "authors": [
           "G. M. Bosyk",
@@ -38,7 +62,7 @@
         "revision": "44c43cb94c90916efe84cfb1237de2ec4838a6df",
         "sha256": "9454a3e3d8a6bdee22ea4fe6244f54116f0f0dd57e9e60d3d7b976fc348eb496"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c68bdc71116ce6b4efd71f2ced82f602e80fa9245bfecbc26c922cfdb1e18ab"
     }
   }
